@@ -1,0 +1,246 @@
+/* ===================================
+   KESAR ANIMATED PRODUCT SHOWCASE
+=================================== */
+
+.flavour-showcase {
+    position: relative;
+    min-height: 280px;
+    border-radius: 24px;
+    overflow: hidden;
+    isolation: isolate;
+
+    background: radial-gradient(
+        ellipse at 50% 65%,
+        #ffffff 0%,
+        #d7f3fa 60%,
+        #b5e4f1 100%
+    );
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* Showcase Heading */
+
+.showcase-heading {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    padding: 20px 12px 0;
+    color: #092c4c;
+}
+
+.showcase-heading span {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.showcase-heading h2 {
+    font-size: clamp(22px, 2.8vw, 42px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin: 6px 0 0;
+}
+
+/* Product Stage */
+
+.showcase-stage {
+    position: relative;
+    flex: 1;
+    min-height: 240px;
+    width: 100%;
+}
+
+/* Common Product Styling */
+
+.showcase-product {
+    position: absolute;
+    bottom: 18px;
+    width: 28%;
+    height: 80%;
+    object-fit: contain;
+
+    filter: drop-shadow(
+        0 12px 10px rgba(9, 44, 76, 0.18)
+    );
+
+    animation: productFloat
+        var(--duration)
+        ease-in-out infinite;
+}
+
+/* Milk Bar - Left */
+
+.milk-bar {
+    left: 12%;
+    z-index: 2;
+
+    --tilt: -17deg;
+    --duration: 4s;
+
+    animation-delay: -1s;
+}
+
+/* Rajwadi Kulfi - Centre */
+
+.rajwadi-kulfi {
+    left: 34%;
+    width: 32%;
+    height: 90%;
+    z-index: 3;
+
+    --tilt: 0deg;
+    --duration: 3.5s;
+}
+
+/* Rabri Kulfi - Right */
+
+.rabri-kulfi {
+    right: 12%;
+    z-index: 2;
+
+    --tilt: 17deg;
+    --duration: 4.5s;
+
+    animation-delay: -2s;
+}
+
+/* Floating Animation */
+
+@keyframes productFloat {
+
+    0%, 100% {
+        transform: translateY(0)
+                   rotate(var(--tilt));
+    }
+
+    50% {
+        transform: translateY(-12px)
+                   rotate(calc(var(--tilt) + 4deg));
+    }
+}
+
+/* Decorative Background Rings */
+
+.showcase-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1.5px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.ring-one {
+    width: 85%;
+    height: 80%;
+}
+
+.ring-two {
+    width: 72%;
+    height: 65%;
+}
+
+/* Floating Particles */
+
+.particle {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: particleFloat 5s ease-in-out infinite;
+}
+
+.particle-one {
+    width: 8px;
+    height: 8px;
+    top: 20%;
+    left: 10%;
+}
+
+.particle-two {
+    width: 12px;
+    height: 12px;
+    top: 15%;
+    right: 12%;
+    animation-delay: -2s;
+}
+
+.particle-three {
+    width: 6px;
+    height: 6px;
+    bottom: 20%;
+    left: 7%;
+    animation-delay: -3s;
+}
+
+.particle-four {
+    width: 9px;
+    height: 9px;
+    bottom: 25%;
+    right: 8%;
+    animation-delay: -1s;
+}
+
+@keyframes particleFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: translateY(-15px);
+        opacity: 1;
+    }
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 768px) {
+
+    .flavour-showcase {
+        min-height: 280px;
+    }
+
+    .showcase-heading {
+        padding-top: 20px;
+    }
+
+    .showcase-heading h2 {
+        font-size: 28px;
+    }
+
+    .showcase-heading span {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .showcase-stage {
+        min-height: 220px;
+    }
+
+    .showcase-product {
+        bottom: 16px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .showcase-product {
+        animation: none;
+        transform: rotate(var(--tilt));
+    }
+
+    .particle {
+        animation: none;
+    }
+}
+.showcase-heading h2 {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    line-height: 1.15;
+}

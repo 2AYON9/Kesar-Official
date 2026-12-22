@@ -1,0 +1,500 @@
+
+/* =========================
+   01. DESIGN VARIABLES
+========================= */
+
+:root {
+    --primary: #25A7C7;
+    --navy: #092C4C;
+    --background: #F5F5F0;
+    --white: #FFFFFF;
+    --radius: 24px;
+    --gap: 10px;
+}
+
+
+/* =========================
+   02. GLOBAL RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--navy);
+    font-family: 'DM Sans', sans-serif;
+    padding: 16px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+
+/* =========================
+   03. BENTO GRID
+========================= */
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: 55fr 45fr;
+    gap: var(--gap);
+    max-width: 1600px;
+    margin: auto;
+}
+
+
+/* =========================
+   04. HERO CONTENT
+========================= */
+
+.hero-content {
+    background: var(--primary);
+    border-radius: var(--radius);
+    padding: 30px 40px;
+    min-height: 620px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: var(--white);
+}
+
+
+
+
+
+/* =========================
+   06. HERO TYPOGRAPHY
+========================= */
+
+.hero-text {
+    padding: 40px 0 20px;
+}
+
+.hero-text h1 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(54px, 6.5vw, 110px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -1px;
+}
+
+.hero-text p {
+    font-size: 16px;
+    margin-top: 24px;
+}
+
+.primary-btn {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--white);
+    padding: 16px 28px;
+    border-radius: 50px;
+    margin-top: 24px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: transform 0.25s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px);
+}
+
+
+/* =========================
+   07. HERO IMAGE
+========================= */
+
+.hero-image {
+    position: relative;
+    border-radius: var(--radius);
+    background: #A8DDF1;
+    overflow: hidden;
+    min-height: 620px;
+}
+
+.hero-image img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* =========================
+   08. BRAND INTRODUCTION
+========================= */
+
+.brand-intro {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 40px 36px;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.brand-intro h2 {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: clamp(28px, 3vw, 48px);
+    line-height: 1.15;
+}
+
+.brand-intro p {
+    margin-top: 16px;
+    font-size: 15px;
+}
+
+.brand-intro a {
+    margin-top: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =========================
+   09. FEATURED PRODUCTS
+========================= */
+
+.featured-products {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+}
+
+.product-card {
+    padding: 16px;
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.product-card h3 {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.product-card img {
+    height: 240px;
+    object-fit: cover;
+    border-radius: 14px;
+    transition: transform 0.3s;
+}
+
+.product-card:hover img {
+    transform: scale(1.03);
+}
+
+.mango {
+    background: #F9D989;
+}
+
+.kulfi {
+    background: #E4D9F2;
+}
+
+
+/* =========================
+   10. RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+
+    .bento-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content {
+        min-height: 540px;
+        padding: 24px;
+    }
+
+    .hero-image {
+        min-height: 480px;
+    }
+
+    .hero-text h1 {
+        font-size: clamp(54px, 10vw, 90px);
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 8px;
+    }
+
+
+    .hero-content {
+        min-height: 480px;
+    }
+
+    .hero-image {
+        min-height: 400px;
+    }
+
+    .brand-intro {
+        padding: 24px;
+    }
+
+    .product-card {
+        padding: 10px;
+    }
+
+    .product-card img {
+        height: 190px;
+    }
+
+}
+/* ==============================
+   PRODUCT CATALOGUE
+============================== */
+
+.catalogue {
+    max-width: 1600px;
+    margin: 80px auto;
+    padding: 0 20px;
+}
+
+.catalogue-heading {
+    margin-bottom: 30px;
+}
+
+.catalogue-heading span {
+    color: #25a9ce;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.catalogue-heading h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(36px, 5vw, 72px);
+    color: #092e45;
+    line-height: 1.1;
+    margin: 12px 0;
+}
+
+.catalogue-heading p {
+    color: #65737c;
+    font-size: 15px;
+}
+
+/* Category Filters */
+
+.category-filters {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+}
+
+.filter-btn {
+    border: 1px solid #d5dfe3;
+    background: transparent;
+    color: #092e45;
+    padding: 12px 22px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.25s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #092e45;
+    color: white;
+    border-color: #092e45;
+}
+
+/* Product Grid */
+
+.catalogue-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* Individual Product Card */
+
+.catalogue-card {
+    min-width: 0;
+    background: white;
+    border-radius: 20px;
+    padding: 10px;
+    transition: transform 0.3s ease;
+}
+
+.catalogue-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Automatic Image Adjustment */
+
+.catalogue-image {
+    height: 260px;
+    padding: 25px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.catalogue-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.catalogue-card:hover img {
+    transform: scale(1.05);
+}
+
+/* Product Information */
+
+.catalogue-info {
+    padding: 15px 8px 8px;
+}
+
+.catalogue-info h3 {
+    font-size: 18px;
+    color: #092e45;
+    margin: 0 0 8px;
+}
+
+.catalogue-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.catalogue-quantity {
+    color: #78858c;
+    font-size: 13px;
+}
+
+.catalogue-price {
+    color: #092e45;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+
+    .catalogue-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .catalogue {
+        margin: 40px auto;
+        padding: 0 12px;
+    }
+
+    .catalogue-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .catalogue-image {
+        height: 180px;
+        padding: 15px;
+    }
+
+    .catalogue-card {
+        padding: 7px;
+        border-radius: 15px;
+    }
+
+    .catalogue-info h3 {
+        font-size: 14px;
+    }
+
+    .catalogue-price {
+        font-size: 16px;
+    }
+
+}
+@media (max-width: 768px) {
+    .hero-content {
+        padding: 20px;
+    }
+}
+/* =========================
+   MOBILE LAYOUT FIX
+========================= */
+
+@media (max-width: 900px) {
+
+    .bento-grid {
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+    }
+
+    .bento-grid > * {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .hero-image {
+        min-height: 0;
+        aspect-ratio: 4 / 5;
+    }
+
+    .hero-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .catalogue {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .category-filters {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .catalogue-details {
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+}
